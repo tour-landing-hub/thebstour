@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>보성블루투어 | 프리미엄 패키지 · 맞춤여행 · 허니문 전문</title>
+  <meta name="description" content="패키지부터 맞춤여행, 허니문까지. 보성블루투어 전문 상담사가 1:1로 안내해 드립니다.">
+
+  <!-- Open Graph (SNS 공유 미리보기) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="보성블루투어 | 설레는 여행의 시작">
+  <meta property="og:description" content="패키지부터 맞춤여행, 허니문까지. 전문 상담사가 1:1로 안내해 드립니다.">
+  <meta property="og:image" content="https://rawcdn.githack.com/tour-landing-hub/thebstour/main/assets/cm080906710.jpg?raw=true">
+
+  <!-- Pretendard Variable 웹폰트 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+
+  <!-- GitHub Pages 서브경로 호환 상대 경로 스타일시트 -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="bt">
+
+  <main>
+    <!-- 1. 히어로 섹션 (풀와이드 몰입형) -->
+    <section class="bt-hero" aria-label="메인 배너">
+      <div class="bg">
+        <img
+          src="https://rawcdn.githack.com/tour-landing-hub/thebstour/main/assets/cm080906710.jpg?raw=true"
+          alt="보성블루투어 메인 여행 배경"
+          fetchpriority="high"
+        >
+      </div>
+      <div class="bt-w">
+        <div class="bt-eb">PREMIUM PACKAGE TOUR</div>
+        <h1>설레는 여행의 시작,<br>보성블루투어와 함께</h1>
+        <p>패키지부터 맞춤여행, 허니문까지. 전문 상담사가 1:1로 안내해 드립니다.</p>
+        <div class="bt-cta">
+          <a href="#bt-quote" class="bt-btn" data-q="패키지상담">패키지상담</a>
+          <a href="#bt-quote" class="bt-btn o" data-q="맞춤여행견적">맞춤여행견적</a>
+          <a href="#bt-quote" class="bt-btn o" data-q="허니문견적">허니문견적</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 이벤트 배너 섹션 (선별적 Shimmer 광택 효과 적용) -->
+    <section class="bt-ev" aria-label="프로모션 이벤트">
+      <div class="bt-w">
+        <div class="bt-ev-card">
+          <div class="im">
+            <!-- URL 내 '%' 기호 인코딩 오류 방지를 위해 %25로 보정 -->
+            <img
+              src="https://rawcdn.githack.com/tour-landing-hub/thebstour/main/assets/%EC%98%A8%EB%88%84%EB%A6%AC%EC%83%81%ED%92%88%EA%B6%8C7%25.png?raw=true"
+              alt="메타광고 예약 고객 레디백 증정 이벤트"
+              loading="lazy"
+            >
+          </div>
+          <div class="tx">
+            <span class="bt-tag">🎁 EVENT</span>
+            <h2>메타광고 예약 고객님께 레디백 증정!</h2>
+            <p>메타(인스타·페이스북) 광고를 보고 예약하시면 방 하나당 레디백을 선물로 드립니다.</p>
+            <small>* 메타광고 경로로 예약 진행 시 · 방당 1개 · 재고 소진 시 종료</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 추천 여행 상품 섹션 (3단 가변 그리드 + 클릭 시 상세 모달) -->
+    <section class="bt-sec bt-pr" aria-label="추천 여행 상품">
+      <div class="bt-w">
+        <div class="bt-eb">PACKAGE</div>
+        <h2 class="bt-h">추천 여행 상품</h2>
+        <div class="bt-g" id="bt-grid">
+          <article
+            class="c"
+            tabindex="0"
+            role="button"
+            data-title="[패키지] 다낭 3박5일"
+            data-desc="노팁·노옵션 · 5성급 리조트 숙박 · 전담 가이드 동행으로 편안하게 즐기는 다낭 프리미엄 패키지입니다."
+            data-price="799,000원~"
+            data-tab-target="패키지상담"
+          >
+            <div class="im"><div class="bt-ph"></div></div>
+            <div class="bd">
+              <h3>[패키지] 다낭 3박5일</h3>
+              <p>노팁·노옵션 · 5성급</p>
+              <b>799,000원~</b>
+            </div>
+          </article>
+
+          <article
+            class="c"
+            tabindex="0"
+            role="button"
+            data-title="[패키지] 후쿠오카 2박3일"
+            data-desc="온천 힐링과 시내 핵심 관광을 알차게 구성한 가성비 높은 근거리 일본 패키지입니다."
+            data-price="459,000원~"
+            data-tab-target="패키지상담"
+          >
+            <div class="im"><div class="bt-ph"></div></div>
+            <div class="bd">
+              <h3>[패키지] 후쿠오카 2박3일</h3>
+              <p>온천 + 시내관광</p>
+              <b>459,000원~</b>
+            </div>
+          </article>
+
+          <article
+            class="c"
+            tabindex="0"
+            role="button"
+            data-title="[허니문] 몰디브 5박7일"
+            data-desc="프라이빗 워터빌라와 공항 픽업부터 리조트 체크인까지 전일정 1:1 밀착 케어를 제공합니다."
+            data-price="문의"
+            data-tab-target="허니문견적"
+          >
+            <div class="im"><div class="bt-ph"></div></div>
+            <div class="bd">
+              <h3>[허니문] 몰디브 5박7일</h3>
+              <p>워터빌라 · 전일정 케어</p>
+              <b>문의</b>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 브랜드 강점 섹션 -->
+    <section class="bt-sec" aria-label="보성블루투어 선택 이유">
+      <div class="bt-w">
+        <div class="bt-eb">WHY THEBSTOUR</div>
+        <h2 class="bt-h">보성블루투어를 선택하는 이유</h2>
+        <div class="bt-wy">
+          <div class="c">
+            <i>01</i>
+            <h3>전문 상담</h3>
+            <p>여행 전문 상담사가 일정부터 예약까지 1:1로 안내해요</p>
+          </div>
+          <div class="c">
+            <i>02</i>
+            <h3>합리적인 가격</h3>
+            <p>불필요한 비용 없이 가장 알찬 구성으로 제안해요</p>
+          </div>
+          <div class="c">
+            <i>03</i>
+            <h3>안심 케어</h3>
+            <p>출발 전부터 귀국까지 빠르게 도와드려요</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 여행 견적 요청 폼 섹션 -->
+    <section class="bt-sec bt-q" id="bt-quote" aria-label="여행 견적 요청">
+      <div class="bt-w bt-q-head">
+        <div class="bt-eb">CONTACT</div>
+        <h2 class="bt-h">여행 견적 요청</h2>
+        <p class="bt-q-sub">남겨주시면 빠르게 연락드릴게요.</p>
+
+        <form class="box" id="bt-f">
+          <div class="tabs" role="tablist" aria-label="상담 유형 선택">
+            <button type="button" data-tab="패키지상담" class="on" role="tab" aria-selected="true">패키지상담</button>
+            <button type="button" data-tab="맞춤여행견적" role="tab" aria-selected="false">맞춤여행견적</button>
+            <button type="button" data-tab="허니문견적" role="tab" aria-selected="false">허니문견적</button>
+          </div>
+
+          <input type="hidden" name="type" value="패키지상담">
+          <input type="hidden" name="utm" value="">
+
+          <div class="r">
+            <label>
+              이름
+              <input name="name" type="text" required autocomplete="name">
+            </label>
+            <label>
+              연락처
+              <input name="phone" type="tel" required placeholder="010-0000-0000" autocomplete="tel">
+            </label>
+          </div>
+
+          <div class="r">
+            <label>
+              희망 출발일
+              <input name="date" type="text" placeholder="예) 2월 중순">
+            </label>
+            <label>
+              인원
+              <input name="people" type="text" placeholder="예) 성인 2명">
+            </label>
+          </div>
+
+          <label class="hm">
+            결혼 예정일 · 허니문 희망지
+            <input name="honey" type="text" placeholder="예) 10월 예정 · 몰디브">
+          </label>
+
+          <label>
+            문의 내용
+            <textarea name="msg" rows="3" placeholder="가고 싶은 지역, 예산 등을 자유롭게 적어주세요"></textarea>
+          </label>
+
+          <label class="ag">
+            <input type="checkbox" required>
+            <span>개인정보 수집·이용에 동의합니다.</span>
+          </label>
+
+          <button class="bt-btn" type="submit">견적 요청하기</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. 푸터 -->
+  <footer class="bt-ft">
+    <div class="bt-w">
+      <b>보성블루투어</b>
+      <p>대표 대표자명 · 사업자등록번호 000-00-00000</p>
+      <p>주소를 입력하세요 · info@example.com</p>
+      <p class="bt-ft-links">
+        <a href="tel:02-3426-5115">☎ 02-3426-5115</a>
+        <a href="https://pf.kakao.com/_DxezAC/chat" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>
+      </p>
+      <p class="bt-ft-copy">© 2026 보성블루투어. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 상품 상세 스케일 모달 -->
+  <div class="bt-modal-backdrop" id="bt-modal" aria-hidden="true">
+    <div class="bt-modal" role="dialog" aria-modal="true" aria-labelledby="bt-modal-title">
+      <button type="button" class="bt-modal-close" id="bt-modal-close" aria-label="닫기">×</button>
+      <div class="bt-eb">PACKAGE DETAIL</div>
+      <h3 id="bt-modal-title"></h3>
+      <p class="bt-modal-desc" id="bt-modal-desc"></p>
+      <div class="bt-modal-price" id="bt-modal-price"></div>
+      <button type="button" class="bt-btn bt-modal-cta" id="bt-modal-cta">이 상품으로 견적 문의하기</button>
+    </div>
+  </div>
+
+  <!-- 인터랙션 및 견적 폼 스크립트 -->
+  <script>
+    (function () {
+      var quoteSection = document.getElementById("bt-quote");
+      var form = document.getElementById("bt-f");
+      var webhookUrl = ""; // Google Apps Script 또는 웹훅 접수 URL 입력
+      var kakaoUrl = "https://pf.kakao.com/_DxezAC/chat";
+
+      // 1. UTM 파라미터 자동 저장
+      if (form && form.utm) {
+        form.utm.value = window.location.search.slice(1);
+      }
+
+      // 2. 탭 전환 헬퍼 함수
+      function selectTab(tabName) {
+        if (!quoteSection || !form) return;
+        var tabs = quoteSection.querySelectorAll("[data-tab]");
+        tabs.forEach(function (btn) {
+          var isActive = btn.dataset.tab === tabName;
+          btn.classList.toggle("on", isActive);
+          btn.setAttribute("aria-selected", String(isActive));
+        });
+        form.type.value = tabName;
+        quoteSection.classList.toggle("honey", tabName === "허니문견적");
+      }
+
+      // 3. 히어로 CTA 클릭 시 견적 폼으로 부드럽게 이동 및 탭 선택
+      document.querySelectorAll("[data-q]").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (quoteSection) {
+            quoteSection.scrollIntoView({ behavior: "smooth" });
+            selectTab(link.dataset.q);
+          }
+        });
+      });
+
+      // 4. 견적 폼 탭 클릭 이벤트
+      if (quoteSection) {
+        quoteSection.querySelectorAll("[data-tab]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selectTab(btn.dataset.tab);
+          });
+        });
+      }
+
+      // 5. 폼 제출 처리
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!webhookUrl) {
+            alert("접수 주소가 아직 설정되지 않았어요. 카카오톡으로 문의해 주세요.");
+            if (kakaoUrl) window.location.href = kakaoUrl;
+            return;
+          }
+
+          fetch(webhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            body: new URLSearchParams(new FormData(form))
+          })
+            .then(function () {
+              alert("접수되었습니다. 곧 연락드릴게요!");
+              form.reset();
+              selectTab("패키지상담");
+            })
+            .catch(function () {
+              alert("전송에 실패했어요. 카카오톡으로 문의해 주세요.");
+            });
+        });
+      }
+
+      // 6. 추천 상품 카드 클릭 시 스케일 모달 열기/닫기
+      var modalBackdrop = document.getElementById("bt-modal");
+      var modalTitle = document.getElementById("bt-modal-title");
+      var modalDesc = document.getElementById("bt-modal-desc");
+      var modalPrice = document.getElementById("bt-modal-price");
+      var modalClose = document.getElementById("bt-modal-close");
+      var modalCta = document.getElementById("bt-modal-cta");
+      var currentCardData = null;
+
+      function openModal(card) {
+        currentCardData = {
+          title: card.dataset.title || "",
+          desc: card.dataset.desc || "",
+          price: card.dataset.price || "",
+          tabTarget: card.dataset.tabTarget || "패키지상담"
+        };
+        modalTitle.textContent = currentCardData.title;
+        modalDesc.textContent = currentCardData.desc;
+        modalPrice.textContent = currentCardData.price;
+        modalBackdrop.classList.add("is-open");
+        modalBackdrop.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("is-open");
+        modalBackdrop.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("#bt-grid .c").forEach(function (card) {
+        card.addEventListener("click", function () {
+          openModal(card);
+        });
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(card);
+          }
+        });
+      });
+
+      if (modalClose) modalClose.addEventListener("click", closeModal);
+      if (modalBackdrop) {
+        modalBackdrop.addEventListener("click", function (e) {
+          if (e.target === modalBackdrop) closeModal();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      // 모달 내 CTA 클릭 시 해당 상품 정보 입력 후 폼으로 이동
+      if (modalCta) {
+        modalCta.addEventListener("click", function () {
+          if (!currentCardData) return;
+          closeModal();
+          selectTab(currentCardData.tabTarget);
+          if (form && form.msg) {
+            form.msg.value = "[" + currentCardData.title + "] 견적 문의드립니다.\n";
+          }
+          if (quoteSection) {
+            quoteSection.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
