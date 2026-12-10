@@ -103,7 +103,7 @@
           <div class="bt-cd" id="bt-cd" aria-live="off">
             <div><b data-u="d">--</b><span>일</span></div><div><b data-u="h">--</b><span>시간</span></div><div><b data-u="m">--</b><span>분</span></div><div><b data-u="s">--</b><span>초</span></div>
           </div>
-          <a href="#bt-quote" class="bt-btn" data-q="패키지상담" data-msg="[한중일 크루즈 6일 · 2027.05.17 출발] 할인 견적 문의드립니다.">크루즈 할인 견적 받기</a>
+          <a href="#bt-quote" class="bt-btn" data-q="패키지상담" data-msg="[한중일 크루즈 6일 · 2027.05.17 출발] 할인 견적 문의드립니다." data-product="한중일 크루즈 6일 (2027.05.17 출발)">크루즈 할인 견적 받기</a>
         </div>
       </div>
     </section>
@@ -235,6 +235,8 @@
             </div>
             <input type="hidden" name="type" value="패키지상담">
             <input type="hidden" name="utm" value="">
+            <input type="hidden" name="product" value="">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
             <div class="r">
               <label>이름 *<input name="name" type="text" required autocomplete="name" placeholder="홍길동"></label>
               <label>연락처 *<input name="phone" type="tel" required placeholder="010-0000-0000" autocomplete="tel" inputmode="numeric"></label>
@@ -311,7 +313,7 @@
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
     var quote = $("#bt-quote"), form = $("#bt-f"), box = $("#bt-box");
-    var webhookUrl = ""; // Google Apps Script 또는 웹훅 접수 URL
+    var webhookUrl = "https://script.google.com/macros/s/AKfycbzZbaRaADYXBkrKZ_wAbBmibD_JWBN7NSr_-eOmcNe3CqW0lTyIREjnzVTQbo8mFRF2/exec"; // Apps Script 웹앱 (메타DB 시트 연동)
     var kakaoUrl = "https://pf.kakao.com/_DxezAC/chat";
     var DEADLINE = new Date("2026-12-31T23:59:59+09:00");
 
@@ -346,14 +348,20 @@
     function selectTab(name) {
       $$("[data-tab]", quote).forEach(function (b) { var on = b.dataset.tab === name; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
       form.type.value = name; quote.classList.toggle("honey", name === "허니문견적");
+      if (name !== "허니문견적") form.honey.value = "";
     }
-    function goQuote(tab, msg) {
-      box.classList.remove("ok"); selectTab(tab);
-      if (msg) form.msg.value = msg;
+    var autoMsg = "";
+    function goQuote(tab, msg, product) {
+      box.classList.remove("ok"); selectTab(tab); form.product.value = product || "";
+      if (msg) { form.msg.value = msg; autoMsg = msg; }
       quote.scrollIntoView({ behavior: "smooth" });
     }
-    $$("[data-q]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); goQuote(a.dataset.q, a.dataset.msg); }); });
-    $$("[data-tab]", quote).forEach(function (b) { b.addEventListener("click", function () { selectTab(b.dataset.tab); }); });
+    $$("[data-q]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); goQuote(a.dataset.q, a.dataset.msg, a.dataset.product); }); });
+    $$("[data-tab]", quote).forEach(function (b) { b.addEventListener("click", function () {
+      // 상품 버튼으로 자동 입력된 문구·상품은 유형을 직접 바꾸면 비웁니다
+      if (autoMsg && form.msg.value === autoMsg) { form.msg.value = ""; form.product.value = ""; autoMsg = ""; }
+      selectTab(b.dataset.tab);
+    }); });
 
     // 상품 필터
     $$("#bt-fl button").forEach(function (b) {
@@ -420,7 +428,7 @@
     mb.addEventListener("click", function (e) { if (e.target === mb) closeModal(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && mb.classList.contains("is-open")) closeModal(); });
     $("#bt-modal-cta").addEventListener("click", function () {
-      if (!cur) return; closeModal(); goQuote(cur.tab, "[" + cur.title + "] 견적 문의드립니다.\n");
+      if (!cur) return; closeModal(); goQuote(cur.tab, "[" + cur.title + "] 견적 문의드립니다.\n", cur.title);
     });
 
     // 전화번호 자동 하이픈
