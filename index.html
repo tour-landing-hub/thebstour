@@ -20,6 +20,7 @@
     <div class="bt-w">
       <a class="lg" href="#top" aria-label="보성블루투어 홈"><img src="./assets/logo-header.png" alt="BS tour 보성블루투어"></a>
       <nav aria-label="주요 메뉴">
+        <a href="#bt-seol" class="hot">🧧 설날특가</a>
         <a href="#bt-pr">추천상품</a>
         <a href="#bt-ev">이벤트</a>
         <a href="#bt-how">이용방법</a>
@@ -45,6 +46,20 @@
           <a href="#bt-quote" class="bt-btn o" data-q="허니문견적">허니문 견적</a>
         </div>
         <div class="chips"><span>✓ 상담·견적 무료</span><span>✓ 2006년 개업 · 20년 업력</span><span>✓ 1:1 전담 상담</span><span>✓ 온누리상품권 7% 할인</span></div>
+      </div>
+    </section>
+
+    <!-- 설날 기획전 (카드는 아래 스크립트의 SEOL 목록에서 자동 생성) -->
+    <section class="bt-sec bt-sl" id="bt-seol" aria-label="2027 설날 여행 구정 상품 모음전">
+      <div class="bt-w">
+        <div class="bt-eb bt-rv">2027 LUNAR NEW YEAR</div>
+        <h2 class="bt-h bt-rv">🧧 2027 설날 여행 · 구정 상품 모음전</h2>
+        <p class="bt-sub bt-rv">2월 5일·6일 출발 설 연휴 상품만 모았어요. 설 연휴 상품은 좌석이 빨리 마감되니, 마음에 드는 상품이 있다면 상담부터 남겨 두세요. 표시 금액은 출발일·인원에 따라 달라질 수 있어요.</p>
+        <div class="bt-fl" id="bt-sfl" role="group" aria-label="설날 상품 필터">
+          <button type="button" class="on" data-f="all">전체</button><button type="button" data-f="sea">동남아</button><button type="button" data-f="jp">일본</button><button type="button" data-f="cn">중국</button><button type="button" data-f="eu">유럽·튀르키예</button>
+        </div>
+        <div class="bt-g four" id="bt-seol-grid"></div>
+        <p class="bt-sub" style="margin-top:22px;font-size:14px">원하는 상품이 없거나 일정이 다르다면? <a href="#bt-quote" data-q="맞춤여행견적" style="color:var(--a);font-weight:800">맞춤 견적 요청하기 →</a></p>
       </div>
     </section>
 
@@ -209,7 +224,7 @@
       <div class="bt-w bt-q-head">
         <div class="bt-eb">CONTACT</div>
         <h2 class="bt-h">무료 여행 견적 요청</h2>
-        <p class="bt-q-sub">1분이면 충분해요. 이름과 연락처만 남기셔도 상담사가 먼저 연락드려요.</p>
+        <p class="bt-q-sub">1분이면 충분해요. 이름과 연락처만 남기셔도 상담사가 먼저 연락드려요. (접수는 24시간, 상담은 평일 09:00~18:00)</p>
 
         <div class="box" id="bt-box">
           <form id="bt-f" novalidate>
@@ -256,8 +271,9 @@
           <p>대표 강순영 · 사업자등록번호 212-81-76738</p>
           <p>업종 여행알선업 · 2006년 개업</p>
           <p>서울특별시 강동구 구천면로 428, 2층 204호 (명일동, 센트로빌)</p>
-          <p>대표전화 02-3426-5115</p>
-          <!-- 관광사업 등록번호·통신판매업 신고번호가 있다면 여기에 한 줄 추가하세요 -->
+          <p>통신판매업신고번호 제25-2444호 · 개인정보관리책임자 유광현</p>
+          <p>대표전화 02-3426-5115 · E-mail bstour@touragency.kr</p>
+          <p>운영시간 평일 09:00~18:00 (토·일·공휴일 휴무)</p>
         </div>
         <div><p class="bt-ft-links"><a href="#bt-pr">추천상품</a><a href="#bt-ev">이벤트</a><a href="#bt-how">이용방법</a><a href="#bt-faq">FAQ</a></p></div>
       </div>
@@ -268,6 +284,14 @@
   <!-- 플로팅 버튼(데스크톱) / 하단 바(모바일) -->
   <div class="bt-fb" id="bt-fb"><a class="bt-fab" href="#bt-quote" data-q="패키지상담">✉️ 바로 문의하기</a></div>
   <div class="bt-mb" id="bt-mb"><a href="#bt-quote" data-q="패키지상담">✉️ 무료 견적 바로 문의하기</a></div>
+
+  <!-- 설날 팝업 -->
+  <div class="bt-pop" id="bt-pop" aria-hidden="true">
+    <div class="bt-pop-box" role="dialog" aria-label="2027 설날 여행 구정 상품 모음전">
+      <a href="#bt-seol" id="bt-pop-go"><img src="./assets/popup-seol.png" alt="2027 설날 여행 구정 상품 모음전 - 지금 만나보세요"></a>
+      <div class="bt-pop-bar"><button type="button" id="bt-pop-skip">24시간 동안 보지 않기</button><button type="button" id="bt-pop-x">닫기</button></div>
+    </div>
+  </div>
 
   <!-- 상품 모달 -->
   <div class="bt-modal-backdrop" id="bt-modal" aria-hidden="true">
@@ -335,9 +359,44 @@
     $$("#bt-fl button").forEach(function (b) {
       b.addEventListener("click", function () {
         $$("#bt-fl button").forEach(function (x) { x.classList.toggle("on", x === b); });
-        $$("#bt-grid .c").forEach(function (c) { c.classList.toggle("hide", b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f); });
+        $$("#bt-grid .c, #bt-seol-grid .c").forEach(function (c) { c.classList.toggle("hide", b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f); });
       });
     });
+
+    // 설날 기획전 카드 자동 생성 (이름, 출발일, 가격, 분류, 이미지파일, 포인트) — 수정 시 이 목록만 고치세요
+    var SEOL = [["발리 노보텔 누사두아 3박5일","2/5","2,579,900","sea","seol-bali.jpg","노쇼핑·노팁·노옵션|선택형 일정과 특식|노보텔 누사두아 디럭스룸"],["세부 알테라 디럭스 시티뷰 3박5일","2/5","1,049,000","sea","seol-cebu.jpg","시내관광 + 발마사지|리조트 디너 1회|체험다이빙 강습"],["코타키나발루 판보르네오 시티뷰 3박5일","2/5","1,419,900","sea","seol-kotakinabalu.jpg","노쇼핑 + 호핑투어 + 시내라운지|에어아시아 07:30 출발|판보르네오 시티뷰 호텔"],["상해·우전 수향마을 4일","2/5","1,494,500","cn","seol-shanghai.jpg","노쇼핑·노옵션|황포강 유람선 · 동방명주 · 우전 야경투어|준5성급 호텔"],["후쿠오카·구마모토·유후인·벳부·아소 3일","2/5","1,549,000","jp","seol-fukuoka-kumamoto.jpg","신상 료칸 온천호텔 2박|가족탕 이용|현지특식 3회"],["온천힐링큐슈 후쿠오카·유후인·벳부·구마모토 3일","2/5","1,099,000","jp","seol-kyushu-onsen.jpg","신상 온천호텔|현지특식 3회"],["오사카·고베·교토·아라시야마 3일","2/6","1,449,900","jp","seol-osaka-kobe-kyoto.jpg","3대 특식|교토 일루미네이션|고베 1박"],["벳부·유후인 절경 속 온천 스기노이 4일","2/6","1,919,000","jp","seol-beppu-yufuin.jpg","특급 리조트호텔 연박|고급 호텔 디너|1일 자유"],["동유럽 3국 9일 (체코·헝가리·오스트리아)","2/6","3,099,000","eu","seol-easteurope.jpg","4성 호텔|크리스탈월드|할슈타트"],["오사카·교토·나라 3일","2/6","1,549,900","jp","seol-osaka-kyoto-nara.jpg","고베 관광 vs 유니버셜스튜디오 선택|오사카·교토·나라 핵심 일정"],["튀르키예 일주 10일","2/6","3,599,000","eu","seol-turkey.jpg","국내선 2회 · 인솔자 동반|힐튼 2박 · 동굴호텔 1박|돌마바흐체 · 성소피아 · 와이너리"],["스페인·포르투갈 10일","2/5","5,299,000","eu","seol-spain-portugal.jpg","고속열차 탑승|파라도르 숙박(정찬식)|10대 내부관람 · 인솔자 동반"],["태국 방콕·파타야 3박5일","2/5","999,900","sea","seol-bangkok-pattaya.jpg","럭셔리 요트투어|파타야 5성 호텔|미슐랭 · 오후 자유"],["[단 하루] 가고시마 자유여행 3일","2/5","539,900","jp","seol-kagoshima.jpg","시내호텔 1박 + 원하는 대로 1박|세미더블 · 조식 불포함|2/5 출발 단 하루"],["일본 3대 미인온천·사가·유후인 3일","2/5","899,000","jp","seol-yufuin-onsen.jpg","온천호텔 1박 + 이마리 시내호텔 1박|현지특식 제공"]];
+    var sg = $("#bt-seol-grid");
+    SEOL.forEach(function (s) {
+      var a = document.createElement("article"), pts = s[5].split("|");
+      a.className = "c"; a.tabIndex = 0; a.setAttribute("role", "button");
+      a.dataset.cat = s[3]; a.dataset.title = "[설 연휴 " + s[1] + " 출발] " + s[0]; a.dataset.price = s[2] + "원~";
+      a.dataset.tabTarget = "패키지상담"; a.dataset.pts = s[5];
+      a.dataset.desc = "2027 설 연휴 " + s[1] + " 출발 상품이에요. 출발일·인원에 따라 금액이 달라질 수 있어 상담으로 정확한 견적을 안내해 드려요.";
+      a.innerHTML = '<div class="im"><span class="tg hot">설 연휴 ' + s[1] + ' 출발</span><img loading="lazy" src="./assets/' + s[4] + '" alt=""></div><div class="bd"><h3></h3><p></p><b></b><span class="more">자세히 보기 →</span></div>';
+      $("img", a).alt = s[0]; $("h3", a).textContent = s[0]; $("p", a).textContent = pts[0]; $("b", a).textContent = s[2] + "원~";
+      sg.appendChild(a);
+    });
+    $$("#bt-sfl button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("#bt-sfl button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        $$("#bt-seol-grid .c").forEach(function (c) { c.classList.toggle("hide", b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f); });
+      });
+    });
+
+    // 설날 팝업 (24시간 동안 보지 않기)
+    var pop = $("#bt-pop"), POPKEY = "bt-pop-until";
+    function popClose(skip) {
+      pop.classList.remove("on"); pop.setAttribute("aria-hidden", "true");
+      if (skip) { try { localStorage.setItem(POPKEY, String(Date.now() + 864e5)); } catch (e) {} }
+    }
+    function popOpen() { pop.classList.add("on"); pop.setAttribute("aria-hidden", "false"); }
+    var hidden = false; try { hidden = Number(localStorage.getItem(POPKEY) || 0) > Date.now(); } catch (e) {}
+    if (!hidden) setTimeout(popOpen, 800);
+    $("#bt-pop-x").addEventListener("click", function () { popClose(false); });
+    $("#bt-pop-skip").addEventListener("click", function () { popClose(true); });
+    $("#bt-pop-go").addEventListener("click", function (e) { e.preventDefault(); popClose(false); $("#bt-seol").scrollIntoView({ behavior: "smooth" }); });
+    pop.addEventListener("click", function (e) { if (e.target === pop) popClose(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pop.classList.contains("on")) popClose(false); });
 
     // 모달
     var mb = $("#bt-modal"), cur = null, lastFocus = null;
