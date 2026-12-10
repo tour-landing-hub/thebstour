@@ -830,3 +830,23 @@ html {
 .bt-fb,.bt-mb{transition:opacity .35s,transform .35s}
 .bt-fb.hide,.bt-mb.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
 @media (prefers-reduced-motion:reduce){.bt-fb a.bt-fab{animation:none}}
+
+/* 설날 기획전 · 팝업 */
+.bt-sl{background:linear-gradient(180deg,#e8f4ff 0%,#fff 100%)}
+.bt-g.four{grid-template-columns:repeat(4,1fr);gap:18px}
+.bt-g.four .im{aspect-ratio:1/1}
+.bt-g.four .bd{padding:16px}
+.bt-g.four h3{font-size:16px;line-height:1.4}
+.bt-g.four p{font-size:13px;margin:6px 0 10px}
+.bt-g.four b{font-size:17px}
+.bt-hd nav a.hot{color:#ff6b1a!important;font-weight:800}
+.bt-pop{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(9,20,38,.55);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.bt-pop.on{opacity:1;visibility:visible}
+.bt-pop-box{width:min(92vw,440px);border-radius:16px;overflow:hidden;box-shadow:0 28px 64px rgba(0,0,0,.4);transform:translateY(16px) scale(.96);transition:transform .4s var(--ease)}
+.bt-pop.on .bt-pop-box{transform:none}
+.bt-pop-box a{display:block}.bt-pop-box img{width:100%;height:auto}
+.bt-pop-bar{display:flex;justify-content:space-between;background:#3b3b3b}
+.bt-pop-bar button{background:none;border:0;color:#fff;font-family:inherit;font-size:13px;font-weight:700;padding:13px 16px;cursor:pointer}
+.bt-pop-bar button:hover{color:var(--a)}
+@media (max-width:1100px){.bt-g.four{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:768px){.bt-g.four{grid-template-columns:repeat(2,1fr);gap:12px}.bt-g.four .bd{padding:12px}.bt-g.four h3{font-size:14px}.bt-g.four .more{display:none}}
