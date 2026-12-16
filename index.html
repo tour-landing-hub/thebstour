@@ -310,10 +310,19 @@
   <div class="bt-fb" id="bt-fb"><a class="bt-fab" href="#bt-quote" data-q="패키지상담">✉️ 바로 문의하기</a></div>
   <div class="bt-mb" id="bt-mb"><a href="#bt-quote" data-q="패키지상담">✉️ 무료 견적 바로 문의하기</a></div>
 
-  <!-- 설날 팝업 -->
+  <!-- 이벤트 팝업 (설날 + 룰렛 슬라이드) -->
   <div class="bt-pop" id="bt-pop" aria-hidden="true">
-    <div class="bt-pop-box" role="dialog" aria-label="2027 설날 여행 구정 상품 모음전">
-      <a href="#bt-seol" id="bt-pop-go"><img src="./assets/popup-seol.png" alt="2027 설날 여행 구정 상품 모음전 - 지금 만나보세요"></a>
+    <div class="bt-pop-box" role="dialog" aria-label="이벤트 안내">
+      <div class="bt-pop-slider">
+        <div class="bt-pop-track" id="bt-pop-track">
+          <a href="#bt-seol" class="bt-pop-slide" data-go="seol">
+            <img src="./assets/popup-seol.png" alt="2027 설날 여행 구정 상품 모음전 - 지금 만나보세요">
+          </a>
+          <a href="./roulette-event.html" class="bt-pop-slide">
+            <img src="./assets/popup-roulette.png" alt="떠나요! 여행 룰렛 이벤트 - 지금 참여하세요">
+          </a>
+        </div>
+      </div>
       <div class="bt-pop-bar"><button type="button" id="bt-pop-skip">24시간 동안 보지 않기</button><button type="button" id="bt-pop-x">닫기</button></div>
     </div>
   </div>
@@ -414,18 +423,40 @@
       });
     });
 
-    // 설날 팝업 (24시간 동안 보지 않기)
+    // 이벤트 팝업 (24시간 동안 보지 않기)
     var pop = $("#bt-pop"), POPKEY = "bt-pop-until";
+
+    // 팝업 슬라이더 (1초 간격 무한 롤링)
+    var track = $("#bt-pop-track"), slideN = $$(".bt-pop-slide", track).length, sIdx = 0, sTimer = null;
+    track.appendChild($(".bt-pop-slide", track).cloneNode(true)); // 무한 루프용 복제본
+    function slideNext() {
+      sIdx++;
+      track.style.transition = "transform .4s ease";
+      track.style.transform = "translateX(-" + sIdx * 100 + "%)";
+    }
+    track.addEventListener("transitionend", function () {
+      if (sIdx >= slideN) { // 복제본에 도착하면 첫 장으로 순간 이동
+        track.style.transition = "none"; sIdx = 0; track.style.transform = "translateX(0)";
+      }
+    });
+    function slideStart() { if (!sTimer) sTimer = setInterval(slideNext, 1000); }
+    function slideStop() { clearInterval(sTimer); sTimer = null; }
+    // 설날 배너는 팝업을 닫고 기획전으로 이동 (복제본 포함)
+    track.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-go='seol']");
+      if (!a) return;
+      e.preventDefault(); popClose(false); $("#bt-seol").scrollIntoView({ behavior: "smooth" });
+    });
+
     function popClose(skip) {
-      pop.classList.remove("on"); pop.setAttribute("aria-hidden", "true");
+      pop.classList.remove("on"); pop.setAttribute("aria-hidden", "true"); slideStop();
       if (skip) { try { localStorage.setItem(POPKEY, String(Date.now() + 864e5)); } catch (e) {} }
     }
-    function popOpen() { pop.classList.add("on"); pop.setAttribute("aria-hidden", "false"); }
+    function popOpen() { pop.classList.add("on"); pop.setAttribute("aria-hidden", "false"); slideStart(); }
     var hidden = false; try { hidden = Number(localStorage.getItem(POPKEY) || 0) > Date.now(); } catch (e) {}
     if (!hidden) setTimeout(popOpen, 800);
     $("#bt-pop-x").addEventListener("click", function () { popClose(false); });
     $("#bt-pop-skip").addEventListener("click", function () { popClose(true); });
-    $("#bt-pop-go").addEventListener("click", function (e) { e.preventDefault(); popClose(false); $("#bt-seol").scrollIntoView({ behavior: "smooth" }); });
     pop.addEventListener("click", function (e) { if (e.target === pop) popClose(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pop.classList.contains("on")) popClose(false); });
 
