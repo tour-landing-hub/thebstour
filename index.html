@@ -439,7 +439,7 @@
         track.style.transition = "none"; sIdx = 0; track.style.transform = "translateX(0)";
       }
     });
-    function slideStart() { if (!sTimer) sTimer = setInterval(slideNext, 1000); }
+    function slideStart() { if (!sTimer) sTimer = setInterval(slideNext, 2500); }
     function slideStop() { clearInterval(sTimer); sTimer = null; }
     // 설날 배너는 팝업을 닫고 기획전으로 이동 (복제본 포함)
     track.addEventListener("click", function (e) {
