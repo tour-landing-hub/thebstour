@@ -850,3 +850,8 @@ html {
 .bt-pop-bar button:hover{color:var(--a)}
 @media (max-width:1100px){.bt-g.four{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:768px){.bt-g.four{grid-template-columns:repeat(2,1fr);gap:12px}.bt-g.four .bd{padding:12px}.bt-g.four h3{font-size:14px}.bt-g.four .more{display:none}}
+/* 팝업 슬라이더 */
+.bt-pop-slider{overflow:hidden;width:100%}
+.bt-pop-track{display:flex;will-change:transform}
+.bt-pop-slide{flex:0 0 100%;display:block}
+.bt-pop-slide img{display:block;width:100%;height:auto}
